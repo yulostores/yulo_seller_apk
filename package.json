@@ -13,7 +13,9 @@
     "build:apk": "make apk",
     "start:local": "EXPO_NO_TYPESCRIPT_SETUP=1 EXPO_PUBLIC_API_BASE=http://localhost:3100 expo start --go",
     "build:preview": "eas build --profile preview --platform android",
-    "build:production": "eas build --profile production --platform android"
+    "build:production": "eas build --profile production --platform android",
+    "ota:preview": "eas update --channel preview --environment preview --message",
+    "ota:production": "eas update --channel production --environment production --message"
   },
   "dependencies": {
     "@expo-google-fonts/inter": "^0.4.2",
@@ -39,6 +41,7 @@
     "expo-secure-store": "~58.0.2",
     "expo-sharing": "~58.0.23",
     "expo-status-bar": "~58.0.4",
+    "expo-updates": "~58.0.22",
     "lucide-react-native": "^1.25.0",
     "nativewind": "^4.2.6",
     "react": "19.3.0",

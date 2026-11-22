@@ -68,6 +68,15 @@
         "projectId": "81659c75-5dcc-4e50-91f5-b8cfb4b427ea"
       }
     },
-    "owner": "vescavias-team"
+    "owner": "vescavias-team",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "enabled": true,
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/81659c75-5dcc-4e50-91f5-b8cfb4b427ea"
+    }
   }
 }
