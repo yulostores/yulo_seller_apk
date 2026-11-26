@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { View } from "react-native";
+import { Pressable, View } from "react-native";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Pencil, Plus } from "lucide-react-native";
 
@@ -13,7 +13,7 @@ import { Empty, FormError, LoadState } from "../../components/Feedback";
 import { offersApi } from "../../api/seller.api";
 import { errorMessage } from "../../lib/errors";
 import { formatDate } from "../../lib/dates";
-import { COUPON_VALIDITY_DAYS, OFFER_STATUS, offerBody, validateOffer } from "../../lib/offers";
+import { AUDIENCES, COUPON_VALIDITY_DAYS, OFFER_STATUS, audienceLabel, offerBody, validateOffer } from "../../lib/offers";
 
 const KEY = ["offers"];
 
@@ -98,6 +98,7 @@ function OfferCard({ offer, onEdit, onChanged }) {
           <View className="min-w-0 flex-1 gap-1">
             <Text className="font-semibold">{offer.title}</Text>
             {offer.terms ? <Text className="text-muted-foreground">{offer.terms}</Text> : null}
+            <Text className="text-xs font-medium text-[#8a3a0a]">For: {audienceLabel(offer)}</Text>
             <Text className="text-xs text-muted-foreground">
               {`Valid ${offer.validityDays ?? COUPON_VALIDITY_DAYS} days from when the customer gets it · updated ${formatDate(offer.updatedAt)}`}
             </Text>
@@ -137,7 +138,13 @@ function OfferCard({ offer, onEdit, onChanged }) {
 }
 
 function OfferForm({ offer, onSaved, onCancel }) {
-  const [f, setF] = useState({ title: offer?.title ?? "", terms: offer?.terms ?? "" });
+  const [f, setF] = useState({
+    title: offer?.title ?? "",
+    terms: offer?.terms ?? "",
+    targetGender: offer?.targetGender ?? "all",
+    ageMin: offer?.ageMin != null ? String(offer.ageMin) : "",
+    ageMax: offer?.ageMax != null ? String(offer.ageMax) : "",
+  });
   const [errors, setErrors] = useState({});
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -177,6 +184,36 @@ function OfferForm({ offer, onSaved, onCancel }) {
           placeholder="Weekdays only. One coupon per visit."
           error={errors.terms}
         />
+        <View className="gap-2">
+          <Text className="font-medium">Who is this offer for?</Text>
+          <View className="flex-row flex-wrap gap-2" accessibilityRole="radiogroup">
+            {AUDIENCES.map((a) => {
+              const on = f.targetGender === a.value;
+              return (
+                <Pressable
+                  key={a.value}
+                  accessibilityRole="radio"
+                  accessibilityState={{ checked: on }}
+                  onPress={() => setF((x) => ({ ...x, targetGender: a.value }))}
+                  className={on ? "rounded-full border border-[#D9480F] bg-[#FFF3E0] px-4 py-2" : "rounded-full border border-input bg-white px-4 py-2"}
+                >
+                  <Text className={on ? "font-semibold text-[#D9480F]" : ""}>{a.label}</Text>
+                </Pressable>
+              );
+            })}
+          </View>
+          <View className="flex-row gap-3">
+            <View className="flex-1">
+              <TextField label="Min age (optional)" placeholder="Any" keyboardType="number-pad" value={f.ageMin} onChangeText={set("ageMin")} error={errors.ageMin} maxLength={3} />
+            </View>
+            <View className="flex-1">
+              <TextField label="Max age (optional)" placeholder="Any" keyboardType="number-pad" value={f.ageMax} onChangeText={set("ageMax")} error={errors.ageMax} maxLength={3} />
+            </View>
+          </View>
+          <Text className="text-xs text-muted-foreground">
+            Only customers who match get this offer. Customers who haven&apos;t told us their gender or age only get offers for everyone, at any age.
+          </Text>
+        </View>
         <Text className="text-muted-foreground">Customers can use each coupon for {COUPON_VALIDITY_DAYS} days from when they get it.</Text>
         {live ? (
           <View accessibilityRole="alert" className="rounded-lg bg-[#FFF3E0] p-3">

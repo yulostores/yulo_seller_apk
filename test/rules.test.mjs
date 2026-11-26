@@ -11,7 +11,7 @@ import { formatPaise, formatRupees } from "../src/lib/money.js";
 import { planHeading } from "../src/lib/plans.js";
 import { errorMessage, fieldError } from "../src/lib/errors.js";
 import { validateBusiness, validateOwner, validateTeam, fileError, requiredDocuments, resumeStep } from "../src/lib/validate.js";
-import { validateOffer, offerBody, COUPON_VALIDITY_DAYS } from "../src/lib/offers.js";
+import { validateOffer, offerBody, audienceLabel, COUPON_VALIDITY_DAYS } from "../src/lib/offers.js";
 import { reportQuery } from "../src/lib/reportQuery.js";
 import { outcomeFor } from "../src/lib/redeemOutcome.js";
 import { normaliseApiBase } from "../src/api/config.js";
@@ -92,7 +92,11 @@ test("onboarding rules", () => {
 test("offers: validity is fixed at 30 days and not sent", () => {
   assert.equal(COUPON_VALIDITY_DAYS, 30);
   assert.deepEqual(validateOffer({ title: "ab", terms: "" }), { title: "Give the offer a short title" });
-  assert.deepEqual(offerBody({ title: " 20% off ", terms: " Weekdays " }), { title: "20% off", terms: "Weekdays" });
+  assert.deepEqual(offerBody({ title: " 20% off ", terms: " Weekdays " }), { title: "20% off", terms: "Weekdays", targetGender: "all", ageMin: null, ageMax: null });
+  assert.deepEqual(offerBody({ title: "Ladies", terms: "", targetGender: "female", ageMin: "18", ageMax: "35" }), { title: "Ladies", terms: "", targetGender: "female", ageMin: 18, ageMax: 35 });
+  assert.deepEqual(validateOffer({ title: "Ladies", terms: "", ageMin: "40", ageMax: "20" }), { ageMax: "Must be at least the minimum age" });
+  assert.equal(audienceLabel({ targetGender: "female", ageMin: 18, ageMax: 35 }), "Women · 18–35");
+  assert.equal(audienceLabel({ targetGender: "all", ageMin: null, ageMax: null }), "Everyone · any age");
 });
 
 test("report filters leave blanks out", () => {
