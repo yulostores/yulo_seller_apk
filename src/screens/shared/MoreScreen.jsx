@@ -5,7 +5,8 @@ import Screen from "../../components/Screen";
 import { Card } from "../../components/ui/Card";
 import Text from "../../components/ui/Text";
 import { useConfirmSignOut } from "../../components/confirm";
-import { MORE_ITEMS } from "../../lib/access";
+import { moreItemsFor } from "../../lib/access";
+import { useSellerAuth } from "../../context/SellerAuthContext";
 import { API_BASE, PRODUCTION_API } from "../../api/config";
 
 const ICONS = { Plans: CreditCard, Reminders: MessageSquareText, Agreement: FileSignature, Profile: Store };
@@ -13,10 +14,12 @@ const ICONS = { Plans: CreditCard, Reminders: MessageSquareText, Agreement: File
 /** The rest of the website's sidebar: Plans, Reminder SMS, Agreement, Profile — and sign out. */
 export default function MoreScreen({ navigation }) {
   const askSignOut = useConfirmSignOut();
+  const { session } = useSellerAuth();
+  const items = moreItemsFor(session);
   return (
     <Screen title="More">
       <Card className="overflow-hidden">
-        {MORE_ITEMS.map((item, i) => {
+        {items.map((item, i) => {
           const Icon = ICONS[item.screen];
           return (
             <Pressable

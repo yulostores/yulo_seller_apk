@@ -113,3 +113,15 @@ test("redeem outcomes", () => {
 test("API base: trailing slash dropped", () => {
   assert.equal(normaliseApiBase("https://api.example.com/"), "https://api.example.com");
 });
+
+test("managers never see Plans or the Agreement; owners do", async () => {
+  const { moreItemsFor, canOpenScreen } = await import("../src/lib/access.js");
+  const owner = { user: { role: "owner" }, seller: { status: "active" } };
+  const manager = { user: { role: "manager" }, seller: { status: "active" } };
+  assert.deepEqual(moreItemsFor(owner).map((i) => i.screen), ["Plans", "Reminders", "Agreement", "Profile"]);
+  assert.deepEqual(moreItemsFor(manager).map((i) => i.screen), ["Reminders", "Profile"]);
+  assert.equal(canOpenScreen(manager, "Plans"), false);
+  assert.equal(canOpenScreen(manager, "Agreement"), false);
+  assert.equal(canOpenScreen(owner, "Plans"), true);
+  assert.equal(canOpenScreen(manager, "Reminders"), true);
+});

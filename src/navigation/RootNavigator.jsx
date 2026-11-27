@@ -8,7 +8,7 @@ import Button from "../components/ui/Button";
 import Text from "../components/ui/Text";
 import { FullPageSpinner } from "../components/Feedback";
 import { useSellerAuth } from "../context/SellerAuthContext";
-import { accessLevel, tabsFor } from "../lib/access";
+import { accessLevel, tabsFor, canOpenScreen } from "../lib/access";
 
 import LoginScreen from "../screens/auth/LoginScreen";
 import SignupScreen from "../screens/auth/SignupScreen";
@@ -114,9 +114,12 @@ export default function RootNavigator() {
           <Stack.Screen name="Tabs" component={Tabs} options={{ headerShown: false }} />
           {level === "full" ? (
             <>
-              <Stack.Screen name="Plans" component={PlansScreen} options={{ title: "Plans" }} />
+              {/* Plans and the agreement are the owner's alone — a manager never gets them. */}
+              {canOpenScreen(session, "Plans") ? <Stack.Screen name="Plans" component={PlansScreen} options={{ title: "Plans" }} /> : null}
               <Stack.Screen name="Reminders" component={RemindersScreen} options={{ title: "Reminder SMS" }} />
-              <Stack.Screen name="Agreement" component={AgreementScreen} options={{ title: "Partner agreement" }} />
+              {canOpenScreen(session, "Agreement") ? (
+                <Stack.Screen name="Agreement" component={AgreementScreen} options={{ title: "Partner agreement" }} />
+              ) : null}
               <Stack.Screen name="Profile" component={ProfileScreen} options={{ title: "Profile" }} />
             </>
           ) : null}

@@ -4,7 +4,8 @@
 //   seller not approved (pending / rejected)  → status, onboarding and the agreement
 //   seller suspended                          → the status screen only
 //   approved, employee                        → Redeem Coupon and their own account only
-//   approved, owner / manager                 → everything
+//   approved, owner                           → everything
+//   approved, manager                         → everything except Plans and Agreement
 
 /** 'anonymous' | 'unapproved' | 'suspended' | 'employee' | 'full' */
 export function accessLevel(session) {
@@ -29,6 +30,16 @@ export const MORE_ITEMS = [
   { screen: "Agreement", label: "Agreement", hint: "The partner agreement" },
   { screen: "Profile", label: "Profile", hint: "Business details, password and team" },
 ];
+
+// The owner's alone: what the business pays and the agreement it signed.
+const OWNER_ONLY = new Set(["Plans", "Agreement"]);
+
+/** The "More" list for this session — a manager doesn't see Plans or Agreement. */
+export const moreItemsFor = (session) =>
+  session?.user?.role === "manager" ? MORE_ITEMS.filter((i) => !OWNER_ONLY.has(i.screen)) : MORE_ITEMS;
+
+/** Whether this session may open a stack screen (the navigator only registers what it may). */
+export const canOpenScreen = (session, screen) => !(OWNER_ONLY.has(screen) && session?.user?.role === "manager");
 
 export const ROLE_LABELS = { owner: "Owner", manager: "Manager", employee: "Employee" };
 export const roleBadge = (role) =>

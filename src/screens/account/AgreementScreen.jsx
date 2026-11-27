@@ -58,7 +58,9 @@ export default function AgreementScreen() {
           ) : (
             <Card>
               <CardHeader className="flex-row items-center justify-between gap-3">
-                <CardTitle>Version {a.version}</CardTitle>
+                <CardTitle>
+                  {a.scope === "category" && a.categoryName ? `${a.categoryName} partner agreement · ` : ""}Version {a.version}
+                </CardTitle>
                 {a.upToDate ? (
                   <Badge variant="ok">Accepted</Badge>
                 ) : (
