@@ -1,5 +1,5 @@
 import { Pressable, View } from "react-native";
-import { ChevronRight, CreditCard, FileSignature, LogOut, MessageSquareText, Store } from "lucide-react-native";
+import { ChevronRight, CreditCard, FileSignature, LogOut, MessageSquareText, Receipt, Store } from "lucide-react-native";
 
 import Screen from "../../components/Screen";
 import { Card } from "../../components/ui/Card";
@@ -9,9 +9,9 @@ import { moreItemsFor } from "../../lib/access";
 import { useSellerAuth } from "../../context/SellerAuthContext";
 import { API_BASE, PRODUCTION_API } from "../../api/config";
 
-const ICONS = { Plans: CreditCard, Reminders: MessageSquareText, Agreement: FileSignature, Profile: Store };
+const ICONS = { Plans: CreditCard, Invoices: Receipt, Reminders: MessageSquareText, Agreement: FileSignature, Profile: Store };
 
-/** The rest of the website's sidebar: Plans, Reminder SMS, Agreement, Profile — and sign out. */
+/** The rest of the website's sidebar: Plans, Invoices, Reminder SMS, Agreement, Profile — and sign out. */
 export default function MoreScreen({ navigation }) {
   const askSignOut = useConfirmSignOut();
   const { session } = useSellerAuth();

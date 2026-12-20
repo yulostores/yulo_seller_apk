@@ -23,6 +23,7 @@ import RedeemScreen from "../screens/redeem/RedeemScreen";
 import ReportsScreen from "../screens/reports/ReportsScreen";
 import OffersScreen from "../screens/offers/OffersScreen";
 import PlansScreen from "../screens/plans/PlansScreen";
+import InvoicesScreen from "../screens/invoices/InvoicesScreen";
 import RemindersScreen from "../screens/reminders/RemindersScreen";
 
 const Stack = createNativeStackNavigator();
@@ -114,8 +115,9 @@ export default function RootNavigator() {
           <Stack.Screen name="Tabs" component={Tabs} options={{ headerShown: false }} />
           {level === "full" ? (
             <>
-              {/* Plans and the agreement are the owner's alone — a manager never gets them. */}
+              {/* Plans, invoices and the agreement are the owner's alone — a manager never gets them. */}
               {canOpenScreen(session, "Plans") ? <Stack.Screen name="Plans" component={PlansScreen} options={{ title: "Plans" }} /> : null}
+              {canOpenScreen(session, "Invoices") ? <Stack.Screen name="Invoices" component={InvoicesScreen} options={{ title: "Invoices" }} /> : null}
               <Stack.Screen name="Reminders" component={RemindersScreen} options={{ title: "Reminder SMS" }} />
               {canOpenScreen(session, "Agreement") ? (
                 <Stack.Screen name="Agreement" component={AgreementScreen} options={{ title: "Partner agreement" }} />

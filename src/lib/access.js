@@ -5,7 +5,7 @@
 //   seller suspended                          → the status screen only
 //   approved, employee                        → Redeem Coupon and their own account only
 //   approved, owner                           → everything
-//   approved, manager                         → everything except Plans and Agreement
+//   approved, manager                         → everything except Plans, Invoices and Agreement
 
 /** 'anonymous' | 'unapproved' | 'suspended' | 'employee' | 'full' */
 export function accessLevel(session) {
@@ -16,7 +16,7 @@ export function accessLevel(session) {
   return session.user.role === "employee" ? "employee" : "full";
 }
 
-// Bottom tabs per access level. Owners and managers reach Plans, Reminder SMS, Agreement and
+// Bottom tabs per access level. Owners and managers reach Plans, Invoices, Reminder SMS, Agreement and
 // Profile from "More" (the website's sidebar has eight entries — too many for a phone's tab bar).
 const TABS = {
   full: ["Dashboard", "Redeem", "Reports", "Offers", "More"],
@@ -26,13 +26,14 @@ export const tabsFor = (session) => TABS[accessLevel(session)] ?? [];
 
 export const MORE_ITEMS = [
   { screen: "Plans", label: "Plans", hint: "Coupon stock and buying a plan" },
+  { screen: "Invoices", label: "Invoices", hint: "Tax invoices for what you bought" },
   { screen: "Reminders", label: "Reminder SMS", hint: "Credits and who was reminded" },
   { screen: "Agreement", label: "Agreement", hint: "The partner agreement" },
   { screen: "Profile", label: "Profile", hint: "Business details, password and team" },
 ];
 
 // The owner's alone: what the business pays and the agreement it signed.
-const OWNER_ONLY = new Set(["Plans", "Agreement"]);
+const OWNER_ONLY = new Set(["Plans", "Invoices", "Agreement"]);
 
 /** The "More" list for this session — a manager doesn't see Plans or Agreement. */
 export const moreItemsFor = (session) =>

@@ -29,7 +29,7 @@ test("access: who gets which tabs", () => {
   assert.deepEqual(tabsFor(session("manager")), ["Dashboard", "Redeem", "Reports", "Offers", "More"]);
   assert.deepEqual(tabsFor(session("owner", "pending")), []);
   // Everything else in the website's sidebar is under More.
-  assert.deepEqual(MORE_ITEMS.map((i) => i.label), ["Plans", "Reminder SMS", "Agreement", "Profile"]);
+  assert.deepEqual(MORE_ITEMS.map((i) => i.label), ["Plans", "Invoices", "Reminder SMS", "Agreement", "Profile"]);
 });
 
 test("phone numbers as typed or pasted", () => {
@@ -118,9 +118,10 @@ test("managers never see Plans or the Agreement; owners do", async () => {
   const { moreItemsFor, canOpenScreen } = await import("../src/lib/access.js");
   const owner = { user: { role: "owner" }, seller: { status: "active" } };
   const manager = { user: { role: "manager" }, seller: { status: "active" } };
-  assert.deepEqual(moreItemsFor(owner).map((i) => i.screen), ["Plans", "Reminders", "Agreement", "Profile"]);
+  assert.deepEqual(moreItemsFor(owner).map((i) => i.screen), ["Plans", "Invoices", "Reminders", "Agreement", "Profile"]);
   assert.deepEqual(moreItemsFor(manager).map((i) => i.screen), ["Reminders", "Profile"]);
   assert.equal(canOpenScreen(manager, "Plans"), false);
+  assert.equal(canOpenScreen(manager, "Invoices"), false);
   assert.equal(canOpenScreen(manager, "Agreement"), false);
   assert.equal(canOpenScreen(owner, "Plans"), true);
   assert.equal(canOpenScreen(manager, "Reminders"), true);

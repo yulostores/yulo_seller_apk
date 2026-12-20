@@ -153,3 +153,11 @@ export const smsApi = {
   /** { credits, reminderLeadDays, perSms, expiringSoon, sent } */
   reminders: () => data(client.get("/seller/reminders")),
 };
+
+// Tax invoices for what the business bought from Yulo (owner only).
+export const invoicesApi = {
+  /** { invoices, total, page, limit, pages } */
+  list: (params = {}) => data(client.get("/seller/invoices", { params })),
+  /** For lib/files.js downloadFromApi — the PDF needs the session token. */
+  pdfPath: (id) => `/seller/invoices/${id}/pdf`,
+};
